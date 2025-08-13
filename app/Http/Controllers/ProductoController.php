@@ -38,10 +38,12 @@ class ProductoController extends Controller
         $request->validate([
             "nombre" => 'required',
             "precio" => 'required',
+            "marca" => 'required',
+            "stock" => 'required|numeric|min:0',
         ]);
         
         // crea el prodcuto con los datos del formulario
-        Producto::created($request->all());
+        Producto::create($request->all());
 
         // redireccionamos al index con un mensaje de exito
         return  redirect()->route('productos.index')->with('success','Producto validado');
@@ -60,16 +62,30 @@ class ProductoController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(string $id)
+    public function edit(Producto $producto)
     {
+        return view('productos.edit', compact('producto'));
         //
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(Request $request, Producto $producto)
     {
+
+        $request->validate([
+
+            "nombre" => 'required',
+            "precio" => 'required',
+            "marca" => 'required',
+            "stock" => 'required|numeric|min:0',
+
+        ]);
+
+        $producto->update($request->all());
+
+        return redirect()->route('productos.index')->with('success', 'Producto actualizado.');
         //
     }
 

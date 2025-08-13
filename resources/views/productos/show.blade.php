@@ -7,6 +7,8 @@
 <h1> {{  $producto->nombre }} </h1>
 <p> {{ $producto->descripcion }} </p>
 <p> <strong>Precio:</strong> {{ $producto->precio}} </p>
+<p> <strong>Marca:</strong> {{ $producto->marca }} </p>
+<p> <strong>Stock:</strong> {{ $producto->stock }} </p>
 <a href="{{ route('productos.index') }}" class="btn btn-secondary">Volver</a>
 
 </div>
